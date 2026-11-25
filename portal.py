@@ -1,10 +1,8 @@
-from flask import Flask
+from flask import Flask, render_template, request
 app = Flask (__name__)
 
-
-@app.route("/media/<float:nota1>/<float:nota2>")
-def inicio(nota1, nota2):
-    media = nota1+nota2/2
-    return f"a media das notas é {media}"
-
+@app.route("/cadastro", methods=["GET", "POST"])
+def acessarpagina():
+ if request.method == "GET":
+    return render_template("cadastro.html")
 

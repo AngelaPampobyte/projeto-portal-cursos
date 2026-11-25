@@ -32,6 +32,18 @@ parametros de consulta podem aparecer na URL, depois do caractere ?
 ! não deve ser usados para dados sensíveis ou importantes
 na etapa atual, sera uusado para exibir o formulário de cadastro.
 
+POST:
+envia dados ao servidor para processamento
+ou seja, os nomes e disciplinas escritos no formulário
+os dados agora são enviados no corpo da requisição, e não como parametros na URL
+o POST sozinho NÃO criptografa dados. O que protege a comunicação em trânsito é o HTTPS
+
+criaramos a primeira rota para cadastro no nosso portal.
+methods=["GET", "POST"] dentro do parametro da rota, atualiza a rota a receber get e post.
+
+para a acessar a página, podemos colocar: if request.method == "GET":    return render_template("cadastro.html
+')
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -42,4 +54,17 @@ e para verificar
 python -m pip show flask
 
 executar servidor flask:
-python -m flask --app app run --debug
+python -m flask --app portal run --debug
+
+recurso que carrega biblioteca da pasta templates:
+import Flask, render_template, request
+request permite consultar requisição recebida.
+
+html, comandos novos:
+agora dentro da tag do formulario, especifica a rota e o método (post)
+label para categorias
+
+tipo do botão é submit.
+depois do input text, finalizar com required
+
+name é o ideal para envio tradicional do formulario.
