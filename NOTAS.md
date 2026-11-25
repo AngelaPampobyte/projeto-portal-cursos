@@ -25,3 +25,6 @@ comando instalação flask:
 python -m pip install Flask
 e para verificar
 python -m pip show flask
+
+executar servidor flask:
+python -m flask --app app run --debug
