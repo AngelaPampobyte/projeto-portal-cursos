@@ -2,8 +2,9 @@ from flask import Flask
 app = Flask (__name__)
 
 
-@app.route("/")
-def inicio():
-    return "teste aplicação web Python e Flask"
+@app.route("/media/<float:nota1>/<float:nota2>")
+def inicio(nota1, nota2):
+    media = nota1+nota2/2
+    return f"a media das notas é {media}"
 
 
