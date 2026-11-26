@@ -3,10 +3,25 @@ import sqlite3
 app = Flask (__name__)
 
 ##criar conexão com sqlite
-conexao = sqlite3.connect("alunos.db") ## vai criar alunos db automaticamente
-print("Conexão realizada!")
-conexao.close()
+##conexao = sqlite3.connect("alunos.db") ## vai criar alunos db automaticamente
+##print("Conexão realizada!")
+##conexao.close()
 
+def criar_tabela():
+    conexao = sqlite3.connect("alunos.db")
+
+    conexao.execute("""
+        CREATE TABLE IF NOT EXISTS alunos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nome TEXT NOT NULL,
+            curso TEXT NOT NULL
+        )
+    """)
+
+    conexao.commit()
+    conexao.close()
+
+criar_tabela()
 
 
 @app.route("/")
@@ -48,12 +63,23 @@ def cadastro():
     if nome == "" or curso == "":
          return "<h2>preencha todos os campos</h2>"
 
+
+    conexao = sqlite3.connect("alunos.db")
+    print("conexao iniciada")
+    conexao.execute(
+       "INSERT INTO alunos (nome, curso) VALUES (?, ?)",
+       (nome, curso)
+
+    )
+    conexao.commit()
+    conexao.close()
+   ## return redirect(url_for("listar"))
+    
     return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
 
     return render_template("cadastro.html")
 
-if __name__ == "__main__":
-    app.run(debug=True)
+
 
 @app.route("/disciplina", methods=["GET", "POST"])
 def cadastrodisciplina():
@@ -76,3 +102,5 @@ def cadastrodisciplina():
 
     return render_template("cadastrodisciplinas.html")
 
+if __name__ == "__main__":
+ app.run(debug=True)
