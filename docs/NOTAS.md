@@ -25,6 +25,8 @@ pra isso, foi feito
 - estudo prático do que acontece ao clicar em enviar
 no exemplo a fins didáticos, o navegador e servidor estarão na mesma máquina
 
+o teste funcionou tranquilamente, e ao clicar em enviar, aparece os dados na URL.
+
 metodos http:
 GET: usado quando navegador solicita uma página ou consulta informações
 ex: abrir /disciplinas para ver uma lista
@@ -43,6 +45,10 @@ methods=["GET", "POST"] dentro do parametro da rota, atualiza a rota a receber g
 
 para a acessar a página, podemos colocar: if request.method == "GET":    return render_template("cadastro.html
 ')
+
+e para receber os dados no python, utiliza-se request.method == "POST".
+request.form vai acessar os dados enviados pelo formulario
+.get vai buscar o valor associado ao nome que a gente atribuiu, devemos guardar em outras variaveis se for mostrar com um return. (posso colocar uma tag html no return)
 
 comando ambiente virtual:
 py -m venv .venv
@@ -68,3 +74,11 @@ tipo do botão é submit.
 depois do input text, finalizar com required
 
 name é o ideal para envio tradicional do formulario.
+
+
+## duvidas
+return render_template("cadastro.html") estar no final do if request, o que faz na sequencia lógica, retorna a página em branco depois do cadastro ser enviado?
+
+o que faz as linhas
+if __name__ == "__main__":
+app.run(debug=True)
