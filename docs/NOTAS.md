@@ -115,6 +115,18 @@ return "Carga horária deve ser maior que zero."
 except ValueError:
 return "Informe a carga horária usando números inteiros."
 
+
+não entendi muito bem a logica por tras dos comandos
+@app.route("/alunos")
+def listar():
+conexao = sqlite3.connect("alunos.db")
+conexao.row_factory = sqlite3.Row
+alunos = conexao.execute(
+"SELECT * FROM alunos ORDER BY nome"
+).fetchall()
+conexao.close()
+return render_template("lista.html", alunos=alunos)
+
 questões para estudar:
 1. Qual é a finalidade mais comum do método POST?
 • 2. Qual expressão recupera o campo nome enviado pelo formulário?
