@@ -14,6 +14,7 @@ def inicio():
       <center>
       
       <h1><a href="/cadastro">CADASTRO DE ALUNOS!</a></h1>
+      <h1><a href="/disciplina">CADASTRAR DISCIPLINA"</a>
        
 
       <center>
@@ -26,6 +27,7 @@ def inicio():
     """
     return paginainicio
     
+
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
@@ -45,3 +47,19 @@ def cadastro():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+@app.route("/disciplina", methods=["GET", "POST"])
+def cadastrodisciplina():
+    if request.method == "GET":
+       return render_template("cadastrodisciplinas.html")
+
+    if request.method == "POST":
+        nomedic = request.form.get("nomedic", "").strip()
+        codigodic = request.form.get("codigodic", "").strip()
+        cargah = request.form.get("cargah", "")
+        professor = request.form.get("professordic", "").strip()
+
+    return f"<h1>DISCIPLINA REGISTRADA {nomedic} - {codigodic} - {cargah} - {professor}"
+
+    return render_template("cadastrodisciplinas.html")
+
