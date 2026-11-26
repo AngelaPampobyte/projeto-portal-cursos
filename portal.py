@@ -73,7 +73,7 @@ def cadastro():
     )
     conexao.commit()
     conexao.close()
-   ## return redirect(url_for("listar"))
+    return redirect(url_for("listaralunos"))
     
     return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
 
