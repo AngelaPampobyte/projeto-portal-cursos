@@ -1,5 +1,12 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
+import sqlite3
 app = Flask (__name__)
+
+##criar conexão com sqlite
+conexao = sqlite3.connect("alunos.db") ## vai criar alunos db automaticamente
+print("Conexão realizada!")
+conexao.close()
+
 
 
 @app.route("/")
@@ -38,7 +45,7 @@ def cadastro():
        nome = request.form.get("nome", "").strip()
        curso = request.form.get("curso", "")
 
-    if nome == "":
+    if nome == "" or curso == "":
          return "<h2>preencha todos os campos</h2>"
 
     return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
