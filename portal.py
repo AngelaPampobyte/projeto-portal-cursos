@@ -1,6 +1,32 @@
 from flask import Flask, render_template, request
 app = Flask (__name__)
 
+
+@app.route("/")
+def inicio():
+
+    paginainicio = """
+    <html>
+      <head>
+      </head>
+    
+      <body>
+      <center>
+      
+      <h1><a href="/cadastro">CADASTRO DE ALUNOS!</a></h1>
+       
+
+      <center>
+      
+      </body>
+    
+    </html>
+
+    
+    """
+    return paginainicio
+    
+
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
     if request.method == "GET":
