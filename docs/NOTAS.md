@@ -53,6 +53,15 @@ request.form vai acessar os dados enviados pelo formulario
 Feito isso, a próxima etapa é uma introdução a validação no servidor
 pode se fazer direto na função de primeira, para teste. 
 
+Atividade prática — sistema acadêmico
+Flask + SQLite • Material de apoio ao docente 33
+Crie o projeto usando academico.db.
+Crie alunos com id, nome, curso e email.
+Construa formulário com nome, curso e email.
+Implemente POST para inserir com SQL parametrizado.
+Implemente GET /alunos para listar os registros.
+Implemente a manutenção, exclusão e consulta. Realize testes
+
 comandos código:
 "nome", "").strip() remove espaços no inico e fim do texto digitado
 também pode-se adicionar um if simples para verificar texto vazio. pode-se usar o return para avisar o erro.
@@ -71,6 +80,8 @@ critério de pronto:
 - [] commit feito e rota de disciplina criada.
 
 verificação com try except direto no servidor, converte a carga horária e valida.
+
+proxima etapa, agora que os alunos são registrados no banco e mostrados, podemos usar os outros elementos do crud para gerenciar esses alunos
 
 comando ambiente virtual:
 py -m venv .venv
@@ -134,3 +145,10 @@ questões para estudar:
 • 4. Por que o atributo name é importante em um formulário?
 • 5. Por que devemos validar os dados também no servidor?
 • Responda individualmente e depois compare as respostas com um colega
+
+1. Qual módulo Python permite trabalhar com SQLite?
+2. Qual comando SQL insere uma linha?
+3. O que commit() realiza?
+4. Qual comando SQL consulta dados?
+5. O que fetchall() retorna?
+6. Por que usar parâmetros ? nas instruções SQL?

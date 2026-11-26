@@ -17,12 +17,15 @@
                 <th>ID</th>
                 <th>Nome</th>
                 <th>Curso</th>
+                <th>Email</th>
+
             </tr>
             {% for alunoselec in alunos %}
             <tr>
                 <td>{{ alunoselec["id"]}}</td>
                 <td>{{alunoselec["nome"]}}</td>
                 <td>{{alunoselec["curso"]}}</td>
+                <td>{{alunoselec["email"]}}</td>
             </tr>
             {%endfor%}
 
