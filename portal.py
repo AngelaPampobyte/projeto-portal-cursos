@@ -56,7 +56,13 @@ def cadastrodisciplina():
     if request.method == "POST":
         nomedic = request.form.get("nomedic", "").strip()
         codigodic = request.form.get("codigodic", "").strip()
-        cargah = request.form.get("cargah", "")
+        cargah = request.form.get("cargah", "0")
+        try:
+            carga_final = (int(cargah)) ## conversão
+            if carga_final <= 0:
+                return "Carca horária deve ser maior que zero."
+        except ValueError:
+            return "informe usando apenas numeros inteiros."
         professor = request.form.get("professordic", "").strip()
 
     return f"<h1>DISCIPLINA REGISTRADA {nomedic} - {codigodic} - {cargah} - {professor}"

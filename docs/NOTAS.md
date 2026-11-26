@@ -70,6 +70,8 @@ feito, tudo funcionando. agora vou executar a primeira atividade pratica:
 critério de pronto:
 - [] commit feito e rota de disciplina criada.
 
+verificação com try except direto no servidor, converte a carga horária e valida.
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -104,3 +106,19 @@ if __name__ == "__main__":
 app.run(debug=True)
 
 quando coloquei o primeiro teste de validação no código, não apareceu a mensagem de erro que eu esperava, mas um warning automático que não deixa enviar nada em branco.
+
+não sei se entendi tão bem a lógica da verificação: carga_texto = request.form.get("carga_horaria", "0")
+try:
+carga_horaria = int(carga_texto)
+if carga_horaria <= 0:
+return "Carga horária deve ser maior que zero."
+except ValueError:
+return "Informe a carga horária usando números inteiros."
+
+questões para estudar:
+1. Qual é a finalidade mais comum do método POST?
+• 2. Qual expressão recupera o campo nome enviado pelo formulário?
+• 3. Qual é a função de render_template()?
+• 4. Por que o atributo name é importante em um formulário?
+• 5. Por que devemos validar os dados também no servidor?
+• Responda individualmente e depois compare as respostas com um colega
