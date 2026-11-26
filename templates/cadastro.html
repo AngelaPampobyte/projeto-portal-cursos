@@ -4,11 +4,24 @@
 
 <meta charset="utf-8">
 
+<script>
+function validar(){    
+let nome = document.getElementById("nome").value
+ if (nome == ""){
+    alert("digite o nome!!")
+ }
+
+
+}
+
+</script>
+
 </head>
+
 <body>
    <form action="/cadastro" method="POST">
     <label>Nome aluno:</label>
-    <input type="text" name="nome" required>
+    <input type="text" name="nome" id="nome" required>
     </hr>
     <br>
     <label>Curso:</label>
@@ -19,7 +32,7 @@
      <hr>
 
 
-     <button type="submit">Enviar</button>
+     <button onClick="validar()" type="submit">Enviar</button>
 
 
    </form>

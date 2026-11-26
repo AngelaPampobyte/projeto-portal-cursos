@@ -50,6 +50,16 @@ e para receber os dados no python, utiliza-se request.method == "POST".
 request.form vai acessar os dados enviados pelo formulario
 .get vai buscar o valor associado ao nome que a gente atribuiu, devemos guardar em outras variaveis se for mostrar com um return. (posso colocar uma tag html no return)
 
+Feito isso, a próxima etapa é uma introdução a validação no servidor
+pode se fazer direto na função de primeira, para teste. 
+
+comandos código:
+"nome", "").strip() remove espaços no inico e fim do texto digitado
+também pode-se adicionar um if simples para verificar texto vazio. pode-se usar o return para avisar o erro.
+
+Por que validar no servidor? Porque o usuário pode desativar ou contornar controles do navegador.
+
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -82,3 +92,5 @@ return render_template("cadastro.html") estar no final do if request, o que faz 
 o que faz as linhas
 if __name__ == "__main__":
 app.run(debug=True)
+
+quando coloquei o primeiro teste de validação no código, não apareceu a mensagem de erro que eu esperava, mas um warning automático que não deixa enviar nada em branco.

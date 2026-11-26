@@ -7,9 +7,13 @@ def cadastro():
         return render_template("cadastro.html")
 
     if request.method == "POST":
-       nome = request.form.get("nome")
-       curso = request.form.get("curso")
-       return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
+       nome = request.form.get("nome", "").strip()
+       curso = request.form.get("curso", "")
+
+    if nome == "":
+         return "<h2>preencha todos os campos</h2>"
+
+    return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
 
     return render_template("cadastro.html")
 
