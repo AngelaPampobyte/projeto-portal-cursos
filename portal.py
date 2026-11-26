@@ -79,7 +79,16 @@ def cadastro():
 
     return render_template("cadastro.html")
 
+@app.route("/alunos")
+def listaralunos():
+    conexao = sqlite3.connect("alunos.db")
+    conexao.row_factory = sqlite3.Row ##"acessar colunas pelo nome"
 
+    alunos = conexao.execute(
+        "SELECT * FROM alunos ORDER BY nome"
+    ).fetchall()
+    conexao.close()
+    return render_template("lista.html", alunos=alunos)
 
 @app.route("/disciplina", methods=["GET", "POST"])
 def cadastrodisciplina():

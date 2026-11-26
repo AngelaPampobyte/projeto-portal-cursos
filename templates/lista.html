@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="utf-8">
+<title>Alunos Cadastrados</title>
+
+</head>
+
+
+<body>
+    <center>
+    
+        <table border="1">
+            <tr>
+                
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Curso</th>
+            </tr>
+            {% for alunoselec in alunos %}
+            <tr>
+                <td>{{ alunoselec["id"]}}</td>
+                <td>{{alunoselec["nome"]}}</td>
+                <td>{{alunoselec["curso"]}}</td>
+            </tr>
+            {%endfor%}
+
+            
+           
+            
+        </table>
+        <br><br><br><br><br>
+        <hr width="30%">
+        <a href="/cadastro" target="self">Continuar cadastrando</a>
+        <hr width="30%">
+
+    </center>
+
+</body>
+
+</html>
