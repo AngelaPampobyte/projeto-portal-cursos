@@ -59,6 +59,16 @@ também pode-se adicionar um if simples para verificar texto vazio. pode-se usar
 
 Por que validar no servidor? Porque o usuário pode desativar ou contornar controles do navegador.
 
+feito, tudo funcionando. agora vou executar a primeira atividade pratica:
+• Desenvolva um formulário para cadastro de disciplinas.
+• Campos: nome da disciplina, código, carga horária e professor.
+• Envie os dados com POST para a rota /disciplina.
+• Recupere os valores no Flask usando request.form.
+• Exiba uma confirmação contendo todos os dados recebidos.
+• Valide se o nome da disciplina foi preenchido.
+
+critério de pronto:
+- [] commit feito e rota de disciplina criada.
 
 comando ambiente virtual:
 py -m venv .venv
