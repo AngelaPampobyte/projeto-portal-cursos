@@ -9,7 +9,7 @@ app = Flask (__name__)
 
 def criar_tabela():
     conexao = sqlite3.connect("alunos.db")
-
+    print("conexao realizada - tabela criada")
     conexao.execute("""
         CREATE TABLE IF NOT EXISTS alunos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,8 +49,39 @@ def inicio():
     """
     return paginainicio
     
+##def conectar_banco():
+  ## conexao = sqlite3.connect("alunos.db")
+   ##print("conexao iniciada")
+   ##return conexao
+
 
 ##consultade alunos
+@app.route("/listaalunos")
+
+def listaralunos():
+    ##conectar_banco(conexao)
+    conexao = sqlite3.connect("alunos.db")
+    conexao.row_factory = sqlite3.Row ##util no html dps!!
+
+    print("conexao iniciada - listar alunos")
+    alunos = conexao.execute("""
+     SELECT * FROM alunos ORDER BY nome
+      
+      """).fetchall()
+
+
+       
+    
+    conexao.close()
+    print("conexao encerrada")
+
+    return render_template("lista.html", alunos=alunos)
+
+
+
+   
+
+
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
@@ -62,7 +93,7 @@ def cadastro():
        curso = request.form.get("curso", "")
 
     if nome == "" or curso == "":
-         return "<h2>preencha todos os campos</h2>"
+        return "<h2>preencha todos os campos</h2>"
 
 
     conexao = sqlite3.connect("alunos.db")
@@ -72,10 +103,12 @@ def cadastro():
        (nome, curso)
 
     )
+    print("aluno registrado")
     conexao.commit()
+    
     conexao.close()
    
-    ## return redirect(url_for("listar"))
+    return redirect(url_for("listaralunos"))
     
     return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
 
