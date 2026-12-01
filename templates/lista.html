@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+
+    <title>Alunos cadastrados</title>
+</head>
+
+
+<body>
+    <center>
+     <h1>Alunos Cadastrados</h1>
+    <table border="1">
+     <tr>
+        <th>Id</th><th>Nome</th><th>Curso</th> <!-- <th>email</th> -->
+     </tr>
+         {% for aluno in alunos %}
+        <tr>
+         <td> {{ aluno["id"] }}</td>
+          <td> {{ aluno["nome"] }}</td>
+          <td>{{ aluno["curso"] }}</td> 
+          
+
+           <!-- <td>email</td> -->
+        </tr>
+        {% endfor %}
+
+
+
+
+     </table>
+        <hr>
+       <BR><bR>
+       <a href="/cadastro" target="_self">Novo cadastro</a><br>
+       <a href="/" target="_self">Tela Inicial</a>
+      <hr>
+    </center>
+
+
+</body>
+
+
+
+</html>
