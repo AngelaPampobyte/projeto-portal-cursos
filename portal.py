@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 app = Flask (__name__)
 
@@ -50,6 +50,7 @@ def inicio():
     return paginainicio
     
 
+##consultade alunos
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
@@ -73,11 +74,12 @@ def cadastro():
     )
     conexao.commit()
     conexao.close()
-   ## return redirect(url_for("listar"))
+   
+    ## return redirect(url_for("listar"))
     
     return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
 
-    return render_template("cadastro.html")
+    ##return render_template("cadastro.html")
 
 
 
@@ -93,7 +95,11 @@ def cadastrodisciplina():
         try:
             carga_final = (int(cargah)) ## conversão
             if carga_final <= 0:
-                return "Carca horária deve ser maior que zero."
+                ##flash("Carca horária deve ser maior que zero.")
+                
+             return render_template("cadastrodisciplinas.html")
+                      
+            
         except ValueError:
             return "informe usando apenas numeros inteiros."
         professor = request.form.get("professordic", "").strip()

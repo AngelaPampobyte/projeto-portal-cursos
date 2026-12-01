@@ -3,6 +3,19 @@
 
     <meta charset="utf-8">
 
+  <script>
+function validar(){    
+ let nome = (document.getElementById("cargah")).value
+ Number(nome)
+ if (nome <= 0){
+    alert("a carga horária deve ser maior que zero.")
+ }
+
+
+}
+
+</script>
+
   </head>
   <body>
      
@@ -30,7 +43,7 @@
         <br>
         <hr>
 
-        <button type="submit">enviar disciplina</button>
+        <button type="submit" onClick="validar()">enviar disciplina</button>
 
     </form>
 

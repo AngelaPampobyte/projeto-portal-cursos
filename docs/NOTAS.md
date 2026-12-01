@@ -72,6 +72,12 @@ critério de pronto:
 
 verificação com try except direto no servidor, converte a carga horária e valida.
 
+
+
+próxima etapa: banco de dados, para registrar esses dados de modo que não deixemde existir ao encerrar o servidor com sqlLite
+adequado para demosntrações protótipos e aplicações pequenas
+iremos implementar o CRUD (CREATE, READ, UPDATE, DELETE)
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -116,9 +122,27 @@ except ValueError:
 return "Informe a carga horária usando números inteiros."
 
 questões para estudar:
-1. Qual é a finalidade mais comum do método POST?
+- 1. Qual é a finalidade mais comum do método POST?
+É utilizado para enviar dados para o servidor Python no corpo da requisição.
+
 • 2. Qual expressão recupera o campo nome enviado pelo formulário?
+nome = request.form.get("nome", "").strip() ##strip é só verificação
 • 3. Qual é a função de render_template()?
+puxar uma página html da pasta templates
 • 4. Por que o atributo name é importante em um formulário?
+o valor contigo em name, é o valor que vai nomear aquela "variavel, ou objeto" especifício, para que ele possa ser reconhecidod no python. id serve para processar a informação no java script, e name no servidor.
+Então, se uma variável(pou informação, dado, enfim) no html fosse tirar um documento de identidade,
+ela deverá ter:
+id: o que vai identificar ela dentro de onde ela mora (html)
+name: o que vai identificar ela fora de onde ela mora (no servidor)
 • 5. Por que devemos validar os dados também no servidor?
+Pois alguém com conhecimento e mal intencionado pode burlar o código presente no cliente, desfazendo as verificações que são feitas lá. É uma boa pratica verificar no servidor para garantir.
 • Responda individualmente e depois compare as respostas com um colega
+
+gabarito dos slides: 
+1. POST envia dados ao servidor para processamento.
+• 2. request.form.get("nome").
+• 3. Carrega um arquivo HTML da pasta templates.
+• 4. Identifica o campo cujo valor será enviado e recuperado no servidor.
+• 5. Porque validações no navegador podem ser contornadas; o servidor precisa verificar os dados
+recebidos.
