@@ -78,6 +78,22 @@ próxima etapa: banco de dados, para registrar esses dados de modo que não deix
 adequado para demosntrações protótipos e aplicações pequenas
 iremos implementar o CRUD (CREATE, READ, UPDATE, DELETE)
 
+Na etapa READ, vou criar rota listaalunos para retornar uma lista de todos os alunos registrados no banco até então. 
+conexao.row_factory = sqlite3.Row  vai possibilitar acessar as colunas do banco de dados pelo nome que
+demos a elas na tabela. Isso facilita bastante no html
+conexion execute vai apontar para os resultados da consulta. como vamos fechar a conexão com o banco de dados
+é interessante de se colocar as informações obtidas dentro de uma variavel (no caso, alunos) para podermos usa-las depois. (alunos=alunos) creio que indica o nome usado no html e o nome usado no flask, para repassar esses dados de um pra outro.
+
+fetchall é a chave de ouro. Ele pega todas as linhas retornadas pelo conexao.execute e transforma em uma lista ordenada.
+
+nota: metodo get já é aceito por padrão!
+
+
+
+ao criar a lista, usase um loop dentro da linha
+cada ciclo do loop vai criar uma linha nessa tabela
+e o loop vai percorrer cada aluno consultado.
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -105,8 +121,10 @@ name é o ideal para envio tradicional do formulario.
 
 
 ## duvidas
+- 1 
 return render_template("cadastro.html") estar no final do if request, o que faz na sequencia lógica, retorna a página em branco depois do cadastro ser enviado?
 
+- 2 
 o que faz as linhas
 if __name__ == "__main__":
 app.run(debug=True)
@@ -146,3 +164,8 @@ gabarito dos slides:
 • 4. Identifica o campo cujo valor será enviado e recuperado no servidor.
 • 5. Porque validações no navegador podem ser contornadas; o servidor precisa verificar os dados
 recebidos.
+
+## respostas
+2 - app,run vai iniciar o servidor de desenvolvimento
+criar_tabela vai preparar o banco antes de tudo
+e o debug vai faciliar testes, mas nao deve ser usado em produção.
