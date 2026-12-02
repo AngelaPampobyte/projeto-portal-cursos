@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+function validar(){    
+let nome = document.getElementById("nomenovo").value
+ if (nome == ""){
+    alert("digite o nome!!")
+ }
+ let email = document.getElementById("emailnovo").value
+ if (email == ""){
+    alert("digite o email!!")
+ }
+
+
+}
+function validarcurso(){
+ let nome = document.getElementById("nomenovo").value
+ let curso = document.getElementById("cursonovo").value
+ let email = document.getElementById("emailnovo").value
+
+ confirm("estão os dados ok"+nome+","+curso)
+
+
+
+
+}
+</script>
+
+<body>
+    <center>
+ <H1>editar aluno</H1>    
+    <form method="POST">
+        <label>Nome:</label> <input type="text" name="nomenovo" id="nomenovo" value="{{ aluno['nome']}}" required>
+        <br>
+        <label>Email:</label> <input type="text" name="emailnovo" id="emailnovo" value="{{ aluno['email']}}" required>
+        <br>
+        <label>curso:</label>
+         <select name="cursonovo">
+           <option  onClick="validarcurso()" value="ADS" {% if aluno['curso'] == 'ADS' %}selected{% endif %}>Analise e desenvolvimento de Sistemas</option>
+           <option  onClick="validarcurso()" value="SI" {% if aluno['curso'] == 'SI' %}selected{% endif %}>SECRETARIADO</option>
+           <option onClick="validarcurso()" value="GTI" {% if aluno['curso'] == 'GTI' %}selected{% endif %}>Gestão de TI</option>
+         </select>
+         <br><BR><br>
+         <button onClick="validar()" type="submit">Salvar alterações</button>
+         
+     {% with mensagens = get_flashed_messages(with_categories=true) %}
+  {% for categoria, mensagem in mensagens %}
+    <p class="{{ categoria }}">{{ mensagem }}</p>
+  {% endfor %}
+{% endwith %}
+
+    </form>
+    
+
+   </center>
+
+
+
+
+</body>
+</html>
