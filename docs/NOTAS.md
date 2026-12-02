@@ -102,6 +102,11 @@ A persistência é comprovada após reiniciar a aplicação.
 
 NAME TEM QUE ESTAR NO SELECT E NAO NO OPTION
 
+exclusão: não foi criada uma pagina html nova, nem outro link href,
+mas sim um formulario dentro da lista com um botão do tipo submição, e o formulário é do tipo POST e chama a função excluir da rota excluir aluno,
+a confirmação acontece no onsubmit
+onsubmit="return confirm('Deseja realmente excluir?');"
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -129,6 +134,10 @@ name é o ideal para envio tradicional do formulario.
 
 
 ## duvidas
+
+porque editar e excluir foram orientados a serem feitos de um jeito diferente
+onde editar chama a função com href e o excluir não, utiliza formulario com submit
+
 . Qual módulo Python permite trabalhar com SQLite?
 O sqlite3
 2. Qual comando SQL insere uma linha?

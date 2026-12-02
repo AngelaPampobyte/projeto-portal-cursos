@@ -28,7 +28,16 @@
           <td> {{ aluno["nome"] }}</td>
           <td>{{ aluno["curso"] }}</td> 
            <td>{{ aluno["email"] }}</td> 
-           <td><a href="{{ url_for('editar', id=aluno['id']) }}">EDITAR</a></td>
+           <td><a href="{{ url_for('editar', id=aluno['id']) }} ">EDITAR</a>
+           
+           <form action="{{ url_for('excluir', id=aluno['id'])}}"  method="POST"  onsubmit="return confirm('Deseja realmente excluir?')">
+            
+
+           <button type="submit" style="color:red">Excluir</button> 
+           
+            </form>
+
+        </td>
         </tr>
         {% endfor %}
 

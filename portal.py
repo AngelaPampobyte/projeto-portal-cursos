@@ -86,6 +86,25 @@ def listaralunos():
     return render_template("lista.html", alunos=alunos)
 
 
+@app.route("/excluiraluno/<int:id>", methods=["POST"])
+def excluir(id):
+    conexao = sqlite3.connect("alunos.db")
+    try:
+        conexao.execute(
+            "DELETE from alunos WHERE id = ?",(id,)
+                        
+        )
+        conexao.commit()
+        flash("aluno excluido", "sucesso")
+        print("aluno excluido")        
+    finally:
+        conexao.close()
+    return redirect(url_for("listaralunos"))  
+ 
+
+
+
+
 @app.route("/editar/<int:id>", methods=["GET", "POST"])
 def editar(id):
    conexao = sqlite3.connect("alunos.db")
