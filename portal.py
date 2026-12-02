@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
+import re
 app = Flask (__name__)
 app.secret_key = "qualquer-texto-longo-e-dificil"
 
@@ -25,6 +26,34 @@ def criar_tabela():
 
 criar_tabela()
 
+def validar_dados(nome, curso, email):
+    if not email:
+        return "O email é obrigatório."
+
+
+    if not nome:
+        return "O nome é obrigatório"
+
+    if len(nome) <3:
+        return "Por favor, digite um nome válido."
+
+    if len(email) <3 or "@" not in email or ".com" not in email:
+            return "Por favor, digite um email válido."
+
+    if any(char.isdigit() for char in nome):
+        return "Por favor, digite um nome válido."
+
+    cursos_validos = ['ADS', 'SI', 'GTI']
+
+    if curso not in cursos_validos:
+         return "Curso inválido"
+
+    return None
+
+   ## if not re.match(r'^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$',nome):
+     ##   return "Por favor, digite um nome válido."
+
+    
 
 @app.route("/")
 def inicio():
@@ -118,14 +147,22 @@ def editar(id):
            curso = request.form.get("cursonovo")
            email = request.form.get("emailnovo", "").strip()
 
-           if not nome or not curso or not email:
-                flash("preencha todos os campos", "erro")
-                print("preencha todos os campos")
-                  
-                aluno = conexao.execute(
+            
+            
+           ##if not nome or not curso or not email:
+             ##   flash("preencha todos os campos", "erro")
+               ## print("preencha todos os campos")
+            
+           erro = validar_dados(nome, curso, email)  
+
+           if erro:
+                    flash(erro, "erro")
+                    
+                    
+                    aluno = conexao.execute(
                     "SELECT * FROM alunos WHERE id = ?", (id,)
-                ).fetchone()
-                return render_template("editar.html", aluno=aluno)
+                             ).fetchone()
+                    return render_template("editar.html", aluno=aluno)
 
            
            conexao.execute(
