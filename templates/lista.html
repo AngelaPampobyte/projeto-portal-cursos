@@ -16,16 +16,14 @@
      <h1>Alunos Cadastrados</h1>
     <table border="1">
      <tr>
-        <th>Id</th><th>Nome</th><th>Curso</th> <!-- <th>email</th> -->
+        <th>Id</th><th>Nome</th><th>Curso</th><th>email</th>
      </tr>
          {% for aluno in alunos %}
         <tr>
          <td> {{ aluno["id"] }}</td>
           <td> {{ aluno["nome"] }}</td>
           <td>{{ aluno["curso"] }}</td> 
-          
-
-           <!-- <td>email</td> -->
+           <td>{{ aluno["email"] }}</td> 
         </tr>
         {% endfor %}
 

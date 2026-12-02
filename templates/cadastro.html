@@ -16,6 +16,7 @@ let nome = document.getElementById("nome").value
 function validarcurso(){
  let nome = document.getElementById("nome").value
  let curso = document.getElementById("curso").value
+ let email = document.getElementById("email").value
 
  confirm("estão os dados ok"+nome+","+curso)
 
@@ -33,6 +34,9 @@ function validarcurso(){
     <label>Nome aluno:</label>
     <input type="text" name="nome" id="nome" required>
     </hr>
+    <br>
+    <label>Email</label>
+    <input type="text" name="email" id="email" required>
     <br>
     <label>Curso:</label>
     <select name="curso" onClick="validarcurso()">

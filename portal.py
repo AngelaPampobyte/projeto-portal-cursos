@@ -14,7 +14,8 @@ def criar_tabela():
         CREATE TABLE IF NOT EXISTS alunos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             nome TEXT NOT NULL,
-            curso TEXT NOT NULL
+            curso TEXT NOT NULL,
+            email TEXT NOT NULL
         )
     """)
 
@@ -91,16 +92,17 @@ def cadastro():
     if request.method == "POST":
        nome = request.form.get("nome", "").strip()
        curso = request.form.get("curso", "")
+       email = request.form.get("email", "").strip()
 
-    if nome == "" or curso == "":
+    if nome == "" or curso == "" or email == "":
         return "<h2>preencha todos os campos</h2>"
 
 
     conexao = sqlite3.connect("alunos.db")
     print("conexao iniciada")
     conexao.execute(
-       "INSERT INTO alunos (nome, curso) VALUES (?, ?)",
-       (nome, curso)
+       "INSERT INTO alunos (nome, curso, email) VALUES (?, ?, ?)",
+       (nome, curso, email)
 
     )
     print("aluno registrado")
