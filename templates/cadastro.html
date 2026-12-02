@@ -13,6 +13,16 @@ let nome = document.getElementById("nome").value
 
 
 }
+function validarcurso(){
+ let nome = document.getElementById("nome").value
+ let curso = document.getElementById("curso").value
+
+ confirm("estão os dados ok"+nome+","+curso)
+
+
+
+
+}
 
 </script>
 
@@ -25,9 +35,10 @@ let nome = document.getElementById("nome").value
     </hr>
     <br>
     <label>Curso:</label>
-    <select name="curso">
+    <select name="curso" onClick="validarcurso()">
        <option value="GTI">Gestão de TI</option>
        <option value="ADS">Analise e desenvolvimento de Sistemas</option>
+       <option value="SI">Secretariado</option>
     </select>
      <hr>
 
