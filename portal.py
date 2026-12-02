@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 app = Flask (__name__)
+app.secret_key = "qualquer-texto-longo-e-dificil"
 
 ##criar conexão com sqlite
 ##conexao = sqlite3.connect("alunos.db") ## vai criar alunos db automaticamente
@@ -68,8 +69,14 @@ def listaralunos():
     alunos = conexao.execute("""
      SELECT * FROM alunos ORDER BY nome
       
-      """).fetchall()
-
+      """).fetchall() 
+    ## nomeindicado = request.form.get("nomes", "")
+      ## if nomes != ""
+   ## alunos = conexao.execute(
+     ##   "SELECT * FROM alunos WHERE nome = ?",
+      ##(nomes)
+       ##).fetchall()
+    ## if nome ...
 
        
     
@@ -79,8 +86,49 @@ def listaralunos():
     return render_template("lista.html", alunos=alunos)
 
 
+@app.route("/editar/<int:id>", methods=["GET", "POST"])
+def editar(id):
+   conexao = sqlite3.connect("alunos.db")
 
-   
+  
+   try:  
+     ## post -- "salvar alterações"
+      if request.method == "POST":
+
+           nome = request.form.get("nomenovo", "").strip()
+           curso = request.form.get("cursonovo")
+           email = request.form.get("emailnovo", "").strip()
+
+           if not nome or not curso or not email:
+                flash("preencha todos os campos", "erro")
+                print("preencha todos os campos")
+                  
+                aluno = conexao.execute(
+                    "SELECT * FROM alunos WHERE id = ?", (id,)
+                ).fetchone()
+                return render_template("editar.html", aluno=aluno)
+
+           
+           conexao.execute(
+            " UPDATE alunos SET nome = ?, curso = ?, email = ? WHERE id = ? ",(nome, curso, email, id)
+        
+           )
+           conexao.commit()
+           flash("cadastro atualizado!", "sucesso")
+           print("cadastro atualizado!")
+           return redirect(url_for("listaralunos"))
+
+      ## get -- "editar"
+      aluno = conexao.execute(" SELECT * FROM alunos WHERE id = ?",(id,)).fetchone() 
+
+      if aluno is None:
+            flash("Aluno não encontrado ou inexistente.", "erro")
+            return redirect(url_for("listaralunos"))
+
+      ## ja q o id do aluno q ta na url, existe no banco, ent vc pode ir pra pagina de edicao   
+      return render_template("editar.html", aluno=aluno)
+   finally:
+       conexao.close()
 
 
 
