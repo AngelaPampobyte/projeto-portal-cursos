@@ -13,17 +13,22 @@
 
 <body>
     <center>
+     <!--  <h2>Busca<h2>-->
+     <!-- <input type="text" name="nomes" value="digite o nome do aluno.. "-->
+
      <h1>Alunos Cadastrados</h1>
     <table border="1">
      <tr>
-        <th>Id</th><th>Nome</th><th>Curso</th><th>email</th>
+        <th>Id</th><th>Nome</th><th>Curso</th><th>email</th><th>açoes</th> <!-- sera que eu consigo fazer a busca com if e else aqui dentro..-->
      </tr>
          {% for aluno in alunos %}
+         
         <tr>
          <td> {{ aluno["id"] }}</td>
           <td> {{ aluno["nome"] }}</td>
           <td>{{ aluno["curso"] }}</td> 
            <td>{{ aluno["email"] }}</td> 
+           <td><a href="{{ url_for('editar', id=aluno['id']) }}">EDITAR</a></td>
         </tr>
         {% endfor %}
 

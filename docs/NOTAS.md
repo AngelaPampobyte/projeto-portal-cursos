@@ -94,6 +94,14 @@ ao criar a lista, usase um loop dentro da linha
 cada ciclo do loop vai criar uma linha nessa tabela
 e o loop vai percorrer cada aluno consultado.
 
+nesta etapa, vamos aplicar update e delete, baseando-se sempre no id fornecido
+e também aplicar a filtragem de alunos dado informação fornecida
+
+Jinja2 apresenta no HTML os registros consultados.
+A persistência é comprovada após reiniciar a aplicação.
+
+NAME TEM QUE ESTAR NO SELECT E NAO NO OPTION
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -121,6 +129,21 @@ name é o ideal para envio tradicional do formulario.
 
 
 ## duvidas
+. Qual módulo Python permite trabalhar com SQLite?
+O sqlite3
+2. Qual comando SQL insere uma linha?
+INSERT INTO nomedacoluna VALUES ('valores', 'na', 'ordem', 'certa')
+3. O que commit() realiza?
+Confirma a estrutura SQL para ser enviada ao SQLITE
+4. Qual comando SQL consulta dados?
+SELECT FROM
+5. O que fetchall() retorna?
+recupera todas as linhas retornadas e transforma em uma lista ordenada
+6. Por que usar parâmetros ? nas instruções SQL?
+para diminuir o risco de SQL injection, é boa prática de segurança
+
+
+
 - 1 
 return render_template("cadastro.html") estar no final do if request, o que faz na sequencia lógica, retorna a página em branco depois do cadastro ser enviado?
 
