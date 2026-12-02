@@ -107,6 +107,15 @@ mas sim um formulario dentro da lista com um botão do tipo submição, e o form
 a confirmação acontece no onsubmit
 onsubmit="return confirm('Deseja realmente excluir?');"
 
+
+
+agora, vai ser implementa mais maneiras de validar as informações, juntamente de uma ferramenta de busca pra fechar.
+é ideial que sempre tenha retorno, no caso da função de validação, devo colocar return none no fim, caso não haja erros.
+
+Ordem: receber, validar, aplicar regra de
+negócio, acessar banco, gravar e fechar
+conexão.
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -134,6 +143,31 @@ name é o ideal para envio tradicional do formulario.
 
 
 ## duvidas
+
+ção para Internet 29
+Quiz — questões 1 a 3
+1. Por que validar no servidor?
+A) Substitui o banco
+B) O cliente pode ser manipulado
+C) Dispensa HTML
+D) Acelera o Wi-Fi
+E) Remove o Flask
+2. O que strip() faz?
+A) Apaga o banco
+B) Ordena registros
+C) Remove espaços das extremidades
+D) Cria tabela
+E) Fecha conexão ILP-104 • Programação para Internet 30
+Quiz — questões 4 e 5
+4. O operador LIKE é usado para:
+A) Excluir tabelas
+B) Pesquisar padrões de texto
+C) Criar chaves primárias
+D) Atualizar senhas
+E) Fechar conexões
+5. Qual bloco garante execução de limpeza?
+A) if B) for C) finally D) return E) import
+
 
 porque editar e excluir foram orientados a serem feitos de um jeito diferente
 onde editar chama a função com href e o excluir não, utiliza formulario com submit
