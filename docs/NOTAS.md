@@ -116,6 +116,9 @@ Ordem: receber, validar, aplicar regra de
 negócio, acessar banco, gravar e fechar
 conexão.
 
+
+agora vou implementar a busca!
+
 comando ambiente virtual:
 py -m venv .venv
 .venv\Scripts\activate
@@ -147,26 +150,44 @@ name é o ideal para envio tradicional do formulario.
 ção para Internet 29
 Quiz — questões 1 a 3
 1. Por que validar no servidor?
+Pois não podemos confiar apenas nos dados que vem do navegador! ajudam a deixar a interface amigável, 
+mas não substituem a verificação no servidor, pois um mal intencionado pode facilmente burlar essas validações
+
 A) Substitui o banco
-B) O cliente pode ser manipulado
+B) O cliente pode ser manipulado x
 C) Dispensa HTML
 D) Acelera o Wi-Fi
 E) Remove o Flask
 2. O que strip() faz?
 A) Apaga o banco
 B) Ordena registros
-C) Remove espaços das extremidades
+C) Remove espaços das extremidades x
 D) Cria tabela
 E) Fecha conexão ILP-104 • Programação para Internet 30
 Quiz — questões 4 e 5
 4. O operador LIKE é usado para:
 A) Excluir tabelas
-B) Pesquisar padrões de texto
+B) Pesquisar padrões de texto x
 C) Criar chaves primárias
 D) Atualizar senhas
 E) Fechar conexões
 5. Qual bloco garante execução de limpeza?
-A) if B) for C) finally D) return E) import
+A) if B) for C) finally D) return E) import c
+
+
+conexao = conectar_banco()
+try:
+conexao.execute(
+"INSERT INTO alunos (nome, curso) VALUES (?, ?)",
+(nome, curso)
+)
+conexao.commit()
+except sqlite3.IntegrityError:
+flash("Não foi possível gravar: dado duplicado.", "erro")
+except sqlite3.Error:
+flash("Erro ao acessar o banco de dados.", "erro")
+finally:
+conexao.close()
 
 
 porque editar e excluir foram orientados a serem feitos de um jeito diferente

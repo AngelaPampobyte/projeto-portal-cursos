@@ -94,9 +94,25 @@ def listaralunos():
     conexao = sqlite3.connect("alunos.db")
     conexao.row_factory = sqlite3.Row ##util no html dps!!
 
-    print("conexao iniciada - listar alunos")
-    alunos = conexao.execute("""
-     SELECT * FROM alunos ORDER BY nome
+    texto = request.args.get("pesquisa", "").strip()
+
+    if texto:
+        alunos = conexao.execute("SELECT * FROM alunos WHERE nome LIKE ? ORDER BY nome", (f"%{texto}%",)
+                                
+                
+                ).fetchall()
+        conexao.commit()
+        print("busca específica")
+        conexao.close()
+        if not alunos:
+            flash("Nenhum aluno econtrado", "erro")
+            return render_template("lista.html", alunos=alunos, texto=texto)
+        
+        return render_template("lista.html", alunos=alunos)
+    else:
+       print("conexao iniciada - listar alunos")
+       alunos = conexao.execute("""
+       SELECT * FROM alunos ORDER BY nome
       
       """).fetchall() 
     ## nomeindicado = request.form.get("nomes", "")
@@ -109,10 +125,10 @@ def listaralunos():
 
        
     
-    conexao.close()
-    print("conexao encerrada")
+       conexao.close()
+       print("conexao encerrada")
 
-    return render_template("lista.html", alunos=alunos)
+       return render_template("lista.html", alunos=alunos)
 
 
 @app.route("/excluiraluno/<int:id>", methods=["POST"])

@@ -16,7 +16,16 @@
      <!--  <h2>Busca<h2>-->
      <!-- <input type="text" name="nomes" value="digite o nome do aluno.. "-->
 
+
+
+
      <h1>Alunos Cadastrados</h1>
+     <h2> Buscar aluno(a)...</h2>
+     <form method="GET" action="{{ url_for('listaralunos')}}">
+     <input type="text" name="pesquisa" value="{{ texto }}"><br>
+    <button type="submit">Pesquisar</button>
+
+     </form>
     <table border="1">
      <tr>
         <th>Id</th><th>Nome</th><th>Curso</th><th>email</th><th>açoes</th> <!-- sera que eu consigo fazer a busca com if e else aqui dentro..-->
@@ -42,7 +51,7 @@
         {% endfor %}
 
 
-
+       
 
      </table>
         <hr>
@@ -51,7 +60,11 @@
        <a href="/" target="_self">Tela Inicial</a>
       <hr>
     </center>
-
+ {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensagem in mensagens %}
+        <p class="{{ categoria }}">{{ mensagem }}</p>
+      {% endfor %}
+    {% endwith %}
 
 </body>
 
