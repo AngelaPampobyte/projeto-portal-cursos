@@ -190,33 +190,58 @@ def editar(id):
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
+
+  try:
+    conexao = sqlite3.connect("alunos.db") 
     if request.method == "GET":
         return render_template("cadastro.html")
 
     if request.method == "POST":
+       
+       
        nome = request.form.get("nome", "").strip()
        curso = request.form.get("curso", "")
        email = request.form.get("email", "").strip()
 
-    if nome == "" or curso == "" or email == "":
-        return "<h2>preencha todos os campos</h2>"
+    erro = validar_dados(nome, curso, email)
+    if erro:
+        flash(erro, "erro")
+        return render_template("cadastro.html")
 
+    
+    
+    ##if nome == "" or curso == "" or email == "":
+      ##  return "<h2>preencha todos os campos</h2>"
+    
 
-    conexao = sqlite3.connect("alunos.db")
-    print("conexao iniciada")
-    conexao.execute(
+    existente = conexao.execute(
+        """
+        SELECT id FROM alunos WHERE email = ?
+
+        """, (email,)
+        ).fetchone()
+
+    if existente:
+        flash ("Email ja cadastrado nesse curso, favor contatar o suporte", "erro")
+        return redirect(url_for("cadastro"))
+
+    if not existente:
+
+     
+     print("conexao iniciada")
+     conexao.execute(
        "INSERT INTO alunos (nome, curso, email) VALUES (?, ?, ?)",
        (nome, curso, email)
 
-    )
-    print("aluno registrado")
-    conexao.commit()
-    
-    conexao.close()
+     )
+     print("aluno registrado")
+     conexao.commit()
+  finally: 
+     conexao.close()
+  return redirect(url_for("listaralunos"))
    
-    return redirect(url_for("listaralunos"))
     
-    return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
+  ##  return f"<h1>Cadastro confirmado: bem vindo(a) {nome} ao curso {curso}</h1>"
 
     ##return render_template("cadastro.html")
 
